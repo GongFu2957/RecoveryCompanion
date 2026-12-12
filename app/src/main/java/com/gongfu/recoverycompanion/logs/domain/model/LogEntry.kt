@@ -12,8 +12,13 @@ data class LogEntry(
     val outcome: OutcomeType
 )
 
-enum class OutcomeType {
-    SUCCESS,
-    NEUTRAL,
-    SLIP
+enum class OutcomeType(val code: Int) {
+    SLIP(0),
+    SUCCESS(1),
+    NEUTRAL(2);
+
+    companion object {
+        fun fromCode(code: Int): OutcomeType =
+            entries.firstOrNull { it.code == code} ?: NEUTRAL
+    }
 }

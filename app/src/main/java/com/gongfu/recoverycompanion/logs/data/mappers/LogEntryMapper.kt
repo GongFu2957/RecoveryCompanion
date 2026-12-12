@@ -14,7 +14,7 @@ fun LogEntry.toLogEntryEntity(): LogEntryEntity {
        location = location,
        intensityLevel = intensityLevel,
        bodyResponse = bodyResponse,
-       outcomeCode = outcome.ordinal
+       outcomeCode = outcome.code
    )
 }
 
@@ -28,6 +28,6 @@ fun LogEntryEntity.toLogEntry(): LogEntry {
         location = location,
         intensityLevel = intensityLevel,
         bodyResponse = bodyResponse,
-        outcome = OutcomeType.entries.getOrElse(outcomeCode) { OutcomeType.NEUTRAL }
+        outcome = OutcomeType.fromCode(outcomeCode)
     )
 }

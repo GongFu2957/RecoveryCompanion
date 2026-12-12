@@ -1,4 +1,4 @@
-package com.gongfu.recoverycompanion.core.tmp
+package com.gongfu.recoverycompanion.fixtures
 
 import com.gongfu.recoverycompanion.logs.domain.model.LogEntry
 import com.gongfu.recoverycompanion.logs.domain.model.OutcomeType
@@ -57,7 +57,6 @@ internal val previewLogs = listOf(
         trigger = "Procrastination", location = "Office", intensityLevel = 10,
         bodyResponse = "Sweating, shaking hands, nausea", outcome = OutcomeType.SUCCESS
     ),
-    // Continue pattern with 40 more...
     LogEntry(id = 0, timestamp = timeStamp, title = "Read 30 pages",
         description = "Got lost in the book. Time flew by. Best escape all week.", trigger = "Curiosity", location = "Couch", intensityLevel = 2, bodyResponse = "Relaxed eyes, steady breath", outcome = OutcomeType.SUCCESS),
     LogEntry(id = 0, timestamp = timeStamp, title = "Avoided grocery shopping",
@@ -78,7 +77,6 @@ internal val previewLogs = listOf(
         description = "Salmon and veggies. Actually enjoyed cooking.", trigger = "Self-care", location = "Kitchen", intensityLevel = 2, bodyResponse = "Satisfied fullness", outcome = OutcomeType.SUCCESS),
     LogEntry(id = 0, timestamp = timeStamp, title = "Stayed up too late",
         description = "Doomscrolling until 2am. Alarm will destroy me.", trigger = "Phone addiction", location = "Bed", intensityLevel = 8, bodyResponse = "Burning eyes", outcome = OutcomeType.SLIP)
-    // ... (continuing this pattern creates your 50 logs)
 )
 val previewLogList = previewLogs.shuffled().mapIndexed { index, log ->
     log.copy(id = index.toLong())

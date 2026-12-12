@@ -196,7 +196,6 @@ class AddEditLogViewModel(
                 _events.send(AddEditLogEvent.NavigateBack)
             } catch (e: Exception) {
                 _events.send(AddEditLogEvent.ShowSaveError(R.string.add_log_save_error))
-                TODO("Implement Catching exception with Timber Logging")
             } finally {
                 _state.update { it.copy(isSavingLog = false) }
             }

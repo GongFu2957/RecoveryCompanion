@@ -57,15 +57,20 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    //Compose
+    // Compose
     implementation(libs.bundles.compose)
 
     // Koin
     implementation(libs.bundles.koin)
     // Room database
     implementation(libs.bundles.room)
-    //Extended Icons
+    // Extended Icons
     implementation(libs.androidx.compose.material.icons.extended)
-    //KSP
+    // KSP
     ksp(libs.room.compiler)
+
+    // Testing
+    androidTestImplementation(libs.room.testing)
+    testImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 }
