@@ -1,5 +1,6 @@
 package com.gongfu.recoverycompanion.di
 
+import android.content.pm.ApplicationInfo
 import androidx.room.Room
 import com.gongfu.recoverycompanion.logs.data.data_source.LogDatabase
 import com.gongfu.recoverycompanion.logs.data.data_source.LogEntryDao
@@ -19,7 +20,15 @@ val appModule = module {
             androidContext(),
             LogDatabase::class.java,
             LogDatabase.DATABASE_NAME
-        ).build()
+        )
+            .apply {
+                val debuggable = (androidContext().applicationInfo.flags and
+                        ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                if (debuggable) {
+                    fallbackToDestructiveMigration(dropAllTables = true)
+                }
+            }
+            .build()
     }
     single<LogEntryDao> { get<LogDatabase>().logEntryDao }
     single<LogRepository> { LogRepositoryImpl(get()) }

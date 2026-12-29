@@ -9,5 +9,16 @@ data class LogEntry(
     val location: String,
     val intensityLevel: Int,
     val bodyResponse: String,
-    val outcome: Boolean
+    val outcome: OutcomeType
 )
+
+enum class OutcomeType(val code: Int) {
+    SLIP(0),
+    SUCCESS(1),
+    NEUTRAL(2);
+
+    companion object {
+        fun fromCode(code: Int): OutcomeType =
+            entries.firstOrNull { it.code == code} ?: NEUTRAL
+    }
+}

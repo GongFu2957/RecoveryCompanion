@@ -3,14 +3,17 @@ package com.gongfu.recoverycompanion.logs.data.data_source
 import androidx.room.Database
 import androidx.room.RoomDatabase
 
+// Version 2 Database
 @Database(
     entities = [LogEntryEntity::class],
-    version = 1
+    exportSchema = true,
+    version = 2
 )
-abstract class LogDatabase: RoomDatabase() {
+
+abstract class LogDatabase : RoomDatabase() {
     abstract val logEntryDao: LogEntryDao
 
-    companion object {
+    companion object{
         const val DATABASE_NAME = "logs_db"
     }
 }

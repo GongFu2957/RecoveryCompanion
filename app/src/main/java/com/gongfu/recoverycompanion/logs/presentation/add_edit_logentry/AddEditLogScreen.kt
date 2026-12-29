@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,7 +43,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -56,7 +54,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -66,7 +63,9 @@ import com.gongfu.recoverycompanion.R
 import com.gongfu.recoverycompanion.core.presentation.designsystem.components.DaterPickerModal
 import com.gongfu.recoverycompanion.core.presentation.designsystem.components.RecoveryTopAppBar
 import com.gongfu.recoverycompanion.core.presentation.designsystem.components.TimePickerModal
+import com.gongfu.recoverycompanion.logs.domain.model.OutcomeType
 import com.gongfu.recoverycompanion.logs.presentation.add_edit_logentry.components.LogEntryTextField
+import com.gongfu.recoverycompanion.logs.presentation.add_edit_logentry.components.OutcomeDropdownMenu
 import com.gongfu.recoverycompanion.logs.presentation.loglist.components.DropDownItem
 import com.gongfu.recoverycompanion.logs.presentation.utils.formatEpochMillis
 import com.gongfu.recoverycompanion.ui.theme.RecoveryCompanionTheme
@@ -132,7 +131,7 @@ fun AddEditLogScreenRoot(
 
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditLogScreen(
     state: AddEditLogState,
@@ -307,7 +306,7 @@ fun AddEditLogScreen(
                             }
                         },
                         textStyle = LocalTextStyle.current.copy(
-                           color = MaterialTheme.colorScheme.onSurface,
+                            color = MaterialTheme.colorScheme.onSurface,
                         ),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(
@@ -381,7 +380,7 @@ fun AddEditLogScreen(
                             steps = 8
                         )
 
-                       // Steps labels
+                        // Steps labels
                         Row(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             modifier = Modifier
@@ -390,13 +389,13 @@ fun AddEditLogScreen(
                         ) {
                             repeat(10) { index ->
                                 Text(
-                                  text = "${1 + index}",
-                                  fontSize = 12.sp,
-                                  color = MaterialTheme.colorScheme.onBackground,
-                                  modifier = Modifier
-                                      .wrapContentWidth(Alignment.CenterHorizontally),
-                                  textAlign = TextAlign.Center
-                              )
+                                    text = "${1 + index}",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onBackground,
+                                    modifier = Modifier
+                                        .wrapContentWidth(Alignment.CenterHorizontally),
+                                    textAlign = TextAlign.Center
+                                )
                             }
                         }
                     }
@@ -412,36 +411,27 @@ fun AddEditLogScreen(
                 )
 
                 // Outcome Toggle
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 10.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.add_log_healthy_outcome),
-                        fontStyle = FontStyle.Italic
-                    )
-                    Switch(
-                        checked = state.outcome,
-                        onCheckedChange = { newOutcome ->
-                            onAction(AddEditLogAction.OutcomeChanged(newOutcome))
-                        },
-                    )
-                }
+                OutcomeDropdownMenu(
+                    selected = state.outcome,
+                    onOutcomeSelected = { onAction(AddEditLogAction.OnOutcomeChanged(it)) }
+                )
+
                 // Save Button
                 Button(
-                    onClick = { onAction(AddEditLogAction.OnSaveClick(
-                        title = titleState.text.toString(),
-                        epochMillis = state.epochMillis,
-                        description = descriptionState.text.toString(),
-                        trigger = triggerState.text.toString(),
-                        location = locationState.text.toString(),
-                        bodyResponse = bodyResponseState.text.toString(),
-                        intensityLevel = state.intensityLevel,
-                        outcome = state.outcome
-                        )) },
+                    onClick = {
+                        onAction(
+                            AddEditLogAction.OnSaveClick(
+                                title = titleState.text.toString(),
+                                epochMillis = state.epochMillis,
+                                description = descriptionState.text.toString(),
+                                trigger = triggerState.text.toString(),
+                                location = locationState.text.toString(),
+                                bodyResponse = bodyResponseState.text.toString(),
+                                intensityLevel = state.intensityLevel,
+                                outcome = state.outcome
+                            )
+                        )
+                    },
                     modifier = Modifier
                         .padding(top = 24.dp),
                     enabled = !state.isSavingLog
@@ -460,8 +450,9 @@ fun AddEditLogScreen(
 private val previewLogState = AddEditLogState(
     logId = null,
     intensityLevel = 5,
-    outcome = true,
+    outcome = OutcomeType.NEUTRAL,
     isSavingLog = true,
+    showDropDownMenu = true
 )
 
 private val previewLogStateEmpty = AddEditLogState()
@@ -484,6 +475,18 @@ private fun AddEditLogDialogPreview() {
     RecoveryCompanionTheme {
         AddEditLogScreen(
             state = AddEditLogState(showDeleteDialog = true),
+            onAction = {},
+            modifier = Modifier.background(MaterialTheme.colorScheme.background)
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun AddEditLogDropDownPreview() {
+    RecoveryCompanionTheme {
+        AddEditLogScreen(
+            state = previewLogState,
             onAction = {},
             modifier = Modifier.background(MaterialTheme.colorScheme.background)
         )

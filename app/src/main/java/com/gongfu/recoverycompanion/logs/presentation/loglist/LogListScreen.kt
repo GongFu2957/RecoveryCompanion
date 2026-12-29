@@ -38,7 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gongfu.recoverycompanion.R
 import com.gongfu.recoverycompanion.core.presentation.designsystem.components.FilterChips
 import com.gongfu.recoverycompanion.core.presentation.designsystem.components.RecoveryTopAppBar
-import com.gongfu.recoverycompanion.core.tmp.previewLogList
+import com.gongfu.recoverycompanion.fixtures.previewLogList
 import com.gongfu.recoverycompanion.logs.domain.util.FilterOption
 import com.gongfu.recoverycompanion.logs.domain.util.LogOrder
 import com.gongfu.recoverycompanion.logs.domain.util.OrderType
