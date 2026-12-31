@@ -10,9 +10,11 @@
 
 ## Screenshots
 <p float="center">
-  <img width="45%" alt="Sample of LogListScreen" src="https://github.com/user-attachments/assets/9425fb8d-f800-402a-80c5-4ac8dfccdea8" />
+  <img width="45%" alt="Sample of LogListScreen" src="https://github.com/user-attachments/assets/cffbd690-f9e2-43bb-9e1b-d6f5da4556a0" />
+ />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img width="45%" alt="Sample of Adding a Log" src="https://github.com/user-attachments/assets/a1810d3b-fe4d-4428-ad06-11792c09ee48" />
+  <img width="45%" alt="Sample of Adding a Log" src="https://github.com/user-attachments/assets/fe6cf56c-a278-4bdb-b726-7242c5c1f940" />
+/>
 </p>
 
 ## Getting Started
